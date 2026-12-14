@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlogBridge — Technology, Business, Marketing & SEO Insights</title>
+<meta name="description" content="BlogBridge publishes practical insights on technology, business, digital marketing, finance and SEO for founders, agencies and growing brands.">
+<style>
+:root{--navy:#0b1f3a;--blue:#1450a0;--teal:#0ea5a4;--gold:#f5b921;--ink:#17233b;--mut:#5b6b84;--bg:#f4f6fa;--card:#fff;--line:#e2e8f2}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.topbar{background:var(--navy);color:#cfe0f5;font-family:Arial,sans-serif;font-size:12.5px;padding:7px 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{background:#fff;border-bottom:3px solid var(--gold)}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0 14px;flex-wrap:wrap}
+.logo{font-size:42px;font-weight:900;letter-spacing:-1px;color:var(--navy)}.logo span{color:var(--teal)}
+.tagline{font-family:Arial,sans-serif;color:var(--mut);font-size:13px;margin-top:2px}
+.cta{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:12px 20px;font-family:Arial,sans-serif;font-weight:700;font-size:14px}
+.cta:hover{background:var(--navy)}
+nav{background:var(--navy);font-family:Arial,sans-serif}
+nav .wrap{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#e7eef9;padding:13px 15px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+nav button:hover,nav button.on{background:var(--blue);color:#fff}
+.hero{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;margin:26px 0}
+.feature{background:linear-gradient(135deg,var(--navy),var(--blue) 60%,var(--teal));color:#fff;border-radius:12px;padding:38px 34px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.kicker{font-family:Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.feature h1{font-size:38px;line-height:1.15;margin:12px 0}
+.feature p{color:#dbe7f7;font-size:17px;line-height:1.55;margin:0 0 18px}
+.meta{font-family:Arial,sans-serif;font-size:12.5px;color:#b9cbe4}
+.side{display:flex;flex-direction:column;gap:16px}
+.side .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.side h3{margin:0 0 12px;font-family:Arial,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--blue)}
+.side a{display:block;padding:9px 0;border-top:1px solid var(--line);font-weight:700;line-height:1.35}
+.side a:first-of-type{border-top:0}.side a:hover{color:var(--blue)}
+h2.sec{font-size:27px;color:var(--navy);border-bottom:3px solid var(--gold);padding-bottom:8px;margin:34px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:130px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-family:Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{margin:0;font-size:20px;line-height:1.3}.card h3 a:hover{color:var(--blue)}
+.card p{margin:0;color:var(--mut);line-height:1.55;font-size:15px;flex:1}
+.card .meta{color:#8a99b3}
+.read{font-family:Arial,sans-serif;font-weight:700;color:var(--blue);font-size:14px}
+.band{background:var(--navy);color:#fff;border-radius:14px;padding:36px;margin:40px 0;display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center}
+.band h2{margin:0 0 10px;font-size:30px}.band p{color:#c9d9ef;line-height:1.6;margin:0}
+.band .cta{background:var(--gold);color:var(--navy);justify-self:end}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.tool h3{margin-top:0}textarea,input{width:100%;border:1px solid #c6d2e4;border-radius:8px;padding:12px;font-size:15px;font-family:Arial,sans-serif}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-family:Arial,sans-serif;color:var(--mut);margin-top:12px}.stats b{color:var(--blue)}
+.out{color:var(--teal);font-weight:700;margin-top:12px;word-break:break-all;min-height:20px;font-family:Arial,sans-serif}
+.page{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px;margin:30px 0;line-height:1.75;font-size:17px}
+.page h1{color:var(--navy);line-height:1.2;margin:8px 0 14px}.page h2{color:var(--navy)}
+.hidden{display:none}
+footer{background:var(--navy);color:#b9cbe4;margin-top:50px;padding:40px 0 26px;font-family:Arial,sans-serif;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0}footer a:hover{color:var(--gold)}
+.copy{border-top:1px solid #24406e;margin-top:28px;padding-top:18px;font-size:12.5px}
+@media(max-width:860px){.hero,.band,.tools{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.logo{font-size:34px}.feature h1{font-size:30px}footer .cols{grid-template-columns:1fr}.band .cta{justify-self:start}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span id="today"></span><span>Technology · Business · Marketing · Finance · SEO</span></div></div>
+<header><div class="wrap masthead">
+  <div><a class="logo" href="#" onclick="show('home');return false">Blog<span>Bridge</span></a>
+  <div class="tagline">Practical insights for founders, agencies and growing brands</div></div>
+  <button class="cta" onclick="show('write')">Publish With Us</button>
+</div></header>
+<nav><div class="wrap" id="nav">
+  <button data-f="All" class="on" onclick="filterCat('All',this)">Home</button>
+  <button data-f="Technology" onclick="filterCat('Technology',this)">Technology</button>
+  <button data-f="Business" onclick="filterCat('Business',this)">Business</button>
+  <button data-f="Marketing" onclick="filterCat('Marketing',this)">Marketing</button>
+  <button data-f="Finance" onclick="filterCat('Finance',this)">Finance</button>
+  <button data-f="SEO" onclick="filterCat('SEO',this)">SEO</button>
+  <button onclick="show('about')">About</button>
+  <button onclick="show('write')">Write For Us</button>
+  <button onclick="show('contact')">Contact</button>
+</div></nav>
+
+<main class="wrap">
+<section id="view-home">
+  <div class="hero">
+    <article class="feature">
+      <div class="kicker">Featured · Marketing</div>
+      <h1><a href="#" onclick="openArticle(0);return false">Why Digital PR Is Becoming the Backbone of Modern Link Building</a></h1>
+      <p>Search engines reward brands that real publications talk about. Here is how digital PR, editorial outreach and quality content now work together.</p>
+      <div class="meta">BlogBridge Editorial Team · December 14, 2026 · 6 min read</div>
+    </article>
+    <aside class="side">
+      <div class="box"><h3>Most Read</h3><div id="mostread"></div></div>
+      <div class="box"><h3>Publish Your Article</h3>
+        <p style="color:var(--mut);line-height:1.6;margin:0 0 14px">Reach founders, marketers and agency owners. We accept original, well-researched contributions in technology, business, marketing, finance and SEO.</p>
+        <button class="cta" onclick="show('write')">Submission Guidelines</button>
+      </div>
+    </aside>
+  </div>
+
+  <h2 class="sec" id="latestTitle">Latest Articles</h2>
+  <div class="grid" id="grid"></div>
+
+  <div class="band">
+    <div><h2>Your expertise deserves an audience.</h2>
+    <p>BlogBridge works with founders, SaaS teams, agencies and consultants who want their ideas published in front of a business readership — with clear guidelines, editorial review and a permanent article page.</p></div>
+    <button class="cta" onclick="show('write')">Start a Submission</button>
+  </div>
+
+  <h2 class="sec">Free SEO Tools</h2>
+  <div class="tools">
+    <div class="tool"><h3>Word Counter</h3>
+      <textarea id="wc" rows="6" placeholder="Paste your text here..."></textarea>
+      <div class="stats"><span>Words <b id="words">0</b></span><span>Characters <b id="chars">0</b></span><span>Reading time <b id="reading">0 min</b></span></div>
+    </div>
+    <div class="tool"><h3>Slug Generator</h3>
+      <input id="slugIn" type="text" placeholder="Type a title, e.g. How to Choose Guest Post Sites">
+      <div class="out" id="slugOut"></div>
+    </div>
+  </div>
+</section>
+
+<section id="view-article" class="hidden"><article class="page" id="articleBody"></article>
+<p><a class="read" href="#" onclick="show('home');return false">← Back to latest articles</a></p></section>
+
+<section id="view-about" class="hidden"><div class="page">
+  <div class="kicker" style="color:var(--blue)">About BlogBridge</div>
+  <h1>A publication for people building businesses online.</h1>
+  <p>BlogBridge covers the topics founders and marketing teams deal with every week: technology that changes how work gets done, business strategy, digital marketing, finance for growing companies, and search engine optimisation.</p>
+  <p>We publish practical, experience-led articles rather than recycled advice. Every contribution is reviewed for originality, accuracy and usefulness before it goes live, and sponsored material is always labelled as such.</p>
+  <h2>What we cover</h2>
+  <p><b>Technology</b> — software, AI, SaaS and the tools reshaping modern teams. <b>Business</b> — growth, operations and leadership. <b>Marketing</b> — content, digital PR and brand building. <b>Finance</b> — money management for founders and small teams. <b>SEO</b> — search strategy, link building and content that ranks.</p>
+  <h2>Work with us</h2>
+  <p>Brands and agencies can contribute expert articles or discuss sponsored placements through our <a class="read" href="#" onclick="show('write');return false">Write For Us</a> page, or email <a class="read" href="mailto:editor.blogbridge@gmail.com">editor.blogbridge@gmail.com</a>.</p>
+</div></section>
+
+<section id="view-write" class="hidden"><div class="page">
+  <div class="kicker" style="color:var(--blue)">Write For Us</div>
+  <h1>Publish your article on BlogBridge.</h1>
+  <p>We welcome original contributions from founders, marketers, agency owners, consultants and subject-matter experts. If you have practical experience worth sharing with a business audience, we would like to read it.</p>
+  <h2>Topics we accept</h2>
+  <p>Technology and SaaS, business growth, digital marketing and digital PR, finance for founders, and SEO — including link building, content strategy and search trends.</p>
+  <h2>Guidelines</h2>
+  <p>Articles should be original and unpublished, typically 800–1,500 words, written for practitioners rather than search engines. Support claims with examples or data, use clear subheadings, and avoid promotional language in the body. One relevant contextual link to your website is permitted; sponsored placements are labelled transparently.</p>
+  <h2>How to submit</h2>
+  <p>Email your article or pitch — title, short summary and author details — to <a class="read" href="mailto:editor.blogbridge@gmail.com">editor.blogbridge@gmail.com</a>. We review every submission and reply with acceptance, edits or next steps. Accepted articles receive a permanent page on BlogBridge.</p>
+</div></section>
+
+<section id="view-contact" class="hidden"><div class="page">
+  <div class="kicker" style="color:var(--blue)">Contact</div>
+  <h1>Talk to the BlogBridge team.</h1>
+  <p>For article submissions, sponsored placements, partnerships and corrections, email us at <a class="read" href="mailto:editor.blogbridge@gmail.com">editor.blogbridge@gmail.com</a>.</p>
+  <p>Please include your name, company, the topic you want to publish about, and any deadline. We read every message and reply to relevant enquiries.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><div class="logo" style="color:#fff;font-size:30px">Blog<span>Bridge</span></div>
+    <p style="line-height:1.6">Technology, business, marketing, finance and SEO insights for founders, agencies and growing brands.</p></div>
+    <div><h4>Categories</h4>
+      <a href="#" onclick="filterCat('Technology');return false">Technology</a>
+      <a href="#" onclick="filterCat('Business');return false">Business</a>
+      <a href="#" onclick="filterCat('Marketing');return false">Marketing</a>
+      <a href="#" onclick="filterCat('Finance');return false">Finance</a>
+      <a href="#" onclick="filterCat('SEO');return false">SEO</a></div>
+    <div><h4>BlogBridge</h4>
+      <a href="#" onclick="show('about');return false">About Us</a>
+      <a href="#" onclick="show('write');return false">Write For Us</a>
+      <a href="#" onclick="show('contact');return false">Contact</a>
+      <a href="mailto:editor.blogbridge@gmail.com">editor.blogbridge@gmail.com</a></div>
+  </div>
+  <div class="copy">© 2026 BlogBridge. All rights reserved. Sponsored content is labelled where it appears.</div>
+</div></footer>
+
+<script>
+const COLORS={Technology:'linear-gradient(135deg,#1450a0,#0ea5a4)',Business:'linear-gradient(135deg,#0b1f3a,#1450a0)',Marketing:'linear-gradient(135deg,#7c3aed,#1450a0)',Finance:'linear-gradient(135deg,#065f46,#0ea5a4)',SEO:'linear-gradient(135deg,#b45309,#f5b921)'};
+const ARTICLES=[
+{cat:'Marketing',title:'Why Digital PR Is Becoming the Backbone of Modern Link Building',date:'December 14, 2026',mins:6,
+ ex:'Search engines reward brands that real publications talk about. Digital PR and editorial outreach now sit at the centre of sustainable link building.',
+ body:[`For years, link building was treated as a numbers game: more links, faster, from anywhere. That approach has quietly stopped working. Search engines have become far better at recognising which mentions come from genuine editorial judgement and which were manufactured, and they reward the former.`,
+`Digital PR fills that gap. Instead of asking for links, brands earn coverage by offering something publications actually want: original data, expert commentary, useful tools, or a story their readers care about. The link that follows is a by-product of relevance, which is exactly why it carries weight.`,
+`The practical shift for marketing teams is in how campaigns are planned. A strong digital PR asset starts with the audience of the publication, not the anchor text. What would a technology editor, a finance columnist or a marketing magazine find genuinely interesting? Answer that first and outreach becomes a conversation instead of a transaction.`,
+`None of this makes traditional guest posting obsolete. Expert contributions to relevant publications remain one of the most reliable ways to build topical authority — provided the article is written for readers, placed on a site with real editorial standards, and honest about any commercial relationship.`,
+`The brands winning search visibility today treat every placement as reputation first and ranking second. That order matters, because reputation is the one signal that compounds across every channel at once.`]},
+{cat:'SEO',title:'How to Choose Guest Post Sites That Actually Help You Rank',date:'December 13, 2026',mins:5,
+ ex:'Not every site that accepts guest posts is worth publishing on. Relevance, editorial quality and real readership matter more than any single metric.',
+ body:[`Every week, site owners receive offers to publish on hundreds of websites. The hard part is not finding placements — it is choosing the small number that will genuinely help.`,
+`Start with relevance. An article about accounting software belongs on a business or finance publication whose readers might actually buy it. A link surrounded by topically related content sends a far clearer signal than one dropped into an unrelated page.`,
+`Next, look at editorial quality. Does the site publish coherent, well-edited articles? Are categories organised, authors identifiable, and pages maintained? Sites that publish anything for anyone tend to lose visibility over time, taking your placement's value with them.`,
+`Finally, be honest about metrics. Domain ratings and traffic estimates are useful filters, not guarantees. A smaller publication with a real, engaged readership in your niche will usually outperform a larger site nobody reads.`,
+`Choose fewer, better placements, write something worth reading, and your link profile becomes an asset instead of a liability.`]},
+{cat:'Technology',title:'AI Tools Are Quietly Rewriting How Small Teams Work',date:'December 12, 2026',mins:5,
+ ex:'The biggest AI gains are not in replacing people — they are in removing the repetitive work that used to eat a small team\u2019s week.',
+ body:[`Ask a ten-person company where AI has actually helped and the answers are rarely dramatic. Drafting first versions, summarising long documents, cleaning data, answering routine questions — small tasks, repeated daily, that used to consume hours.`,
+`That pattern matters because it changes what small teams can attempt. A two-person marketing function can now research, draft and repurpose content at a pace that previously needed an agency. A founder can prototype a product idea in an afternoon instead of commissioning it.`,
+`The risk is treating output as finished work. AI drafts still need human judgement: facts checked, tone corrected, and decisions made by someone accountable for them. Teams that build review into the workflow get speed without the embarrassment of publishing errors.`,
+`The winners will not be the companies that adopt the most tools. They will be the ones that redesign a few core workflows around them — and keep a human firmly in charge of quality.`]},
+{cat:'Business',title:'The Founder\u2019s Guide to Building Authority Before You Have a Big Brand',date:'December 11, 2026',mins:6,
+ ex:'Authority is not bought with advertising. It is earned by showing up, consistently, where your buyers already pay attention.',
+ body:[`Every established brand was once unknown. The difference between companies that break through and those that stay invisible is rarely product quality alone — it is whether the market has heard of them from sources it trusts.`,
+`Authority building starts with a point of view. What does your company believe about its industry that others are not saying? Founders who publish clear, experience-led opinions — in articles, interviews and expert commentary — become the names journalists and buyers remember.`,
+`Consistency beats intensity. One thoughtful article a month in relevant publications will do more for credibility than a single expensive campaign. Each placement makes the next one easier, because editors can see a track record.`,
+`Measure it like an asset: mentions earned, publications featured in, and enquiries that cite your content. Authority compounds quietly, then all at once.`]},
+{cat:'Finance',title:'Cash Flow Basics Every Growing Business Should Master',date:'December 10, 2026',mins:5,
+ ex:'Profit on paper does not pay suppliers. Understanding the timing of money in and out is the difference between growth and crisis.',
+ body:[`Many profitable businesses fail for a simple reason: the money arrives after the bills are due. Cash flow — the timing of receipts and payments — is the discipline that prevents that outcome.`,
+`Start with visibility. A rolling 13-week cash flow forecast, updated weekly, shows problems while they are still small enough to fix. Most surprises in business finance are only surprises because nobody was looking.`,
+`Then work the levers. Invoice immediately, offer sensible payment terms, and follow up politely but promptly. On the other side, negotiate supplier terms that match your own collection cycle rather than accepting whatever is offered.`,
+`Finally, keep a buffer. Even one month of operating costs in reserve turns emergencies into inconveniences — and lets you take growth opportunities competitors have to decline.`]},
+{cat:'SEO',title:'Anchor Text Best Practices: Natural, Varied and Safe',date:'December 9, 2026',mins:4,
+ ex:'Anchor text is a signal, not a lever to force. A natural mix protects rankings and reads better for humans too.',
+ body:[`Anchor text tells search engines what the linked page is about — which is precisely why over-optimising it backfires. A profile where every link uses the same commercial keyword looks manufactured, because it is.`,
+`A healthy mix includes branded anchors, natural phrases, partial-match variations and the occasional exact match where it genuinely fits the sentence. If the anchor reads awkwardly to a human, it is probably too optimised.`,
+`Context matters as much as the anchor itself. Links inside relevant, well-written paragraphs carry more meaning than isolated links in author bios or footers.`,
+`Write for the reader, vary your anchors, and let relevance do the heavy lifting. That approach has survived every algorithm update so far.`]}
+];
+const grid=document.getElementById('grid');
+function card(a,i){return `<article class="card"><div class="thumb" style="background:${COLORS[a.cat]}">${a.cat}</div>
+<div class="body"><h3><a href="#" onclick="openArticle(${i});return false">${a.title}</a></h3><p>${a.ex}</p>
+<div class="meta">BlogBridge Editorial Team · ${a.date}</div>
+<a class="read" href="#" onclick="openArticle(${i});return false">Read Article →</a></div></article>`}
+function render(cat){const list=ARTICLES.map((a,i)=>[a,i]).filter(([a])=>cat==='All'||a.cat===cat);
+ grid.innerHTML=list.map(([a,i])=>card(a,i)).join('');
+ document.getElementById('latestTitle').textContent=cat==='All'?'Latest Articles':cat+' Articles';}
+function show(v){['home','article','about','write','contact'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden',x!==v));window.scrollTo({top:0});}
+function filterCat(cat,btn){show('home');render(cat);
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.f===cat));}
+function openArticle(i){const a=ARTICLES[i];
+ document.getElementById('articleBody').innerHTML=`<div class="kicker" style="color:var(--blue)">${a.cat}</div><h1>${a.title}</h1>
+ <div class="meta" style="color:#8a99b3">BlogBridge Editorial Team · ${a.date} · ${a.mins} min read</div>`+
+ a.body.map(p=>`<p>${p}</p>`).join('')+
+ `<hr style="border:0;border-top:1px solid var(--line);margin:30px 0"><p><b>Publish with BlogBridge.</b> We accept expert contributions in technology, business, marketing, finance and SEO. <a class="read" href="#" onclick="show('write');return false">See submission guidelines →</a></p>`;
+ show('article');}
+document.getElementById('mostread').innerHTML=ARTICLES.slice(0,4).map((a,i)=>`<a href="#" onclick="openArticle(${i});return false">${a.title}</a>`).join('');
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+render('All');
+const wc=document.getElementById('wc');wc.addEventListener('input',()=>{const t=wc.value.trim();const w=t?t.split(/\s+/).length:0;
+ document.getElementById('words').textContent=w;document.getElementById('chars').textContent=wc.value.length;
+ document.getElementById('reading').textContent=Math.ceil(w/200)+' min';});
+document.getElementById('slugIn').addEventListener('input',e=>{document.getElementById('slugOut').textContent=
+ e.target.value.toLowerCase().trim().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-');});
+</script>
+</body>
+</html>
