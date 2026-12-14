@@ -121,6 +121,7 @@ footer{background:linear-gradient(180deg,#0b2142,#060f22)}
 .grid .card:nth-child(2){animation-delay:.05s}.grid .card:nth-child(3){animation-delay:.1s}
 .grid .card:nth-child(4){animation-delay:.15s}.grid .card:nth-child(5){animation-delay:.2s}.grid .card:nth-child(6){animation-delay:.25s}
 @media(max-width:860px){nav{top:64px}.feature h1{font-size:32px}.page{padding:26px}}
+.thumb span{position:absolute;left:14px;bottom:12px;z-index:2;background:rgba(8,26,51,.72);padding:5px 12px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -259,6 +260,7 @@ footer{background:linear-gradient(180deg,#0b2142,#060f22)}
 
 <script>
 const COLORS={SaaS:'linear-gradient(135deg,#1450a0,#7c3aed)',GaaS:'linear-gradient(135deg,#111827,#dc2626)',Technology:'linear-gradient(135deg,#1450a0,#0ea5a4)',Business:'linear-gradient(135deg,#0b1f3a,#1450a0)',Marketing:'linear-gradient(135deg,#7c3aed,#1450a0)',Finance:'linear-gradient(135deg,#065f46,#0ea5a4)',SEO:'linear-gradient(135deg,#b45309,#f5b921)'};
+const CATIMG={SaaS:'images/hero-saas.jpg',Technology:'images/hero-saas.jpg',GaaS:'images/gaas.jpg',Marketing:'images/marketing.jpg',SEO:'images/marketing.jpg',Business:'images/business.jpg',Finance:'images/business.jpg'};
 const ARTICLES=[
 {cat:'SaaS',title:'SaaS Pricing Models Explained: Per-Seat, Usage-Based and Hybrid',date:'December 14, 2026',mins:6,
  ex:'Pricing is the most powerful lever in SaaS. How per-seat, usage-based and hybrid models change growth, churn and customer behaviour.',
