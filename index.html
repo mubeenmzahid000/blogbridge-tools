@@ -122,6 +122,52 @@ footer{background:linear-gradient(180deg,#0b2142,#060f22)}
 .grid .card:nth-child(4){animation-delay:.15s}.grid .card:nth-child(5){animation-delay:.2s}.grid .card:nth-child(6){animation-delay:.25s}
 @media(max-width:860px){nav{top:64px}.feature h1{font-size:32px}.page{padding:26px}}
 .thumb span{position:absolute;left:14px;bottom:12px;z-index:2;background:rgba(8,26,51,.72);padding:5px 12px;border-radius:999px}
+
+/* ===== attractive design layer ===== */
+body{background:linear-gradient(180deg,#eef4ff 0,#f8fafc 420px,var(--bg) 900px)}
+body.dark{background:linear-gradient(180deg,#0a1830,#0a1424 520px)}
+.topbar{background:linear-gradient(90deg,#081a33,#1d4ed8 60%,#0891b2);letter-spacing:.4px}
+header{padding:18px 0}
+.logo{font-size:40px;letter-spacing:-1px}
+.tagline{font-size:12.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--teal);font-weight:700;font-family:Arial,sans-serif}
+nav{background:rgba(8,26,51,.94);backdrop-filter:blur(10px);border-radius:0}
+nav button{font-size:13.5px;letter-spacing:.6px}
+.hero{grid-template-columns:1.9fr 1fr;gap:26px;margin-top:34px}
+.feature{min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:44px;border-radius:28px}
+.feature h1{font-size:50px;line-height:1.08;max-width:640px}
+.feature p{font-size:18px;max-width:560px}
+.kicker{display:inline-block;background:linear-gradient(90deg,var(--gold),#f97316);color:#1a1205;padding:6px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(245,158,11,.4)}
+.side .box{border-radius:22px;padding:24px;background:linear-gradient(180deg,var(--card),rgba(37,99,235,.05))}
+.side h3{font-size:21px}
+.side li{padding:13px 0;font-size:15.5px}
+.grid{gap:26px}
+.card{border-radius:22px;border:1px solid rgba(37,99,235,.10)}
+.card .body{padding:22px}
+.card h3{font-size:21px;line-height:1.3}
+.card p{font-size:15px}
+.thumb{height:190px}
+.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 24px 48px rgba(8,26,51,.18)}
+.thumb img{transition:transform .5s ease}
+.card:hover .thumb img{transform:scale(1.07)}
+.meta{color:var(--teal);font-weight:700}
+h2.sec{font-size:34px;letter-spacing:-.5px;margin:52px 0 24px}
+.stat{padding:28px 18px;background:linear-gradient(160deg,var(--card),rgba(6,182,212,.08))}
+.stat b{font-size:38px;background:linear-gradient(90deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.searchbar input{padding:16px 24px;font-size:16px;border-radius:999px;box-shadow:0 12px 30px rgba(8,26,51,.10)}
+.chip{padding:9px 18px;font-size:13.5px}
+.band{padding:48px;border-radius:28px}
+.band h2{font-size:36px}
+.newsletter{padding:48px 34px;border-radius:28px}
+.newsletter h2{font-size:34px}
+.tool{border-radius:22px;padding:28px;background:linear-gradient(160deg,var(--card),rgba(245,158,11,.07))}
+.tool button,.band .cta2{border-radius:999px;padding:12px 24px}
+.page{border-radius:26px;box-shadow:0 18px 44px rgba(8,26,51,.10)}
+.page h1{font-size:42px;line-height:1.15}
+footer{margin-top:70px;padding:56px 0 40px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;text-align:left}
+footer h4{color:#fff;font-family:Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+footer a{color:#bcd2f2;display:block;margin:8px 0;font-family:Arial,sans-serif;font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.feature{min-height:380px;padding:30px}.feature h1{font-size:34px}footer .cols{grid-template-columns:1fr 1fr}.logo{font-size:32px}}
 </style>
 </head>
 <body>
@@ -151,7 +197,7 @@ footer{background:linear-gradient(180deg,#0b2142,#060f22)}
 <main class="wrap">
 <section id="view-home">
   <div class="hero">
-    <article class="feature">
+    <article class="feature" style="background-image:linear-gradient(100deg,rgba(8,26,51,.94) 28%,rgba(29,78,216,.55) 68%,rgba(6,182,212,.22)),url('images/marketing.jpg');background-size:cover;background-position:center">
       <div class="kicker">Featured · Marketing</div>
       <h1><a href="#" onclick="openArticle(0);return false">Why Digital PR Is Becoming the Backbone of Modern Link Building</a></h1>
       <p>Search engines reward brands that real publications talk about. Here is how digital PR, editorial outreach and quality content now work together.</p>
@@ -239,24 +285,14 @@ footer{background:linear-gradient(180deg,#0b2142,#060f22)}
 </div></section>
 </main>
 
-<footer><div class="wrap">
-  <div class="cols">
-    <div><div class="logo" style="color:#fff;font-size:30px">Blog<span>Bridge</span></div>
-    <p style="line-height:1.6">Technology, business, marketing, finance and SEO insights for founders, agencies and growing brands.</p></div>
-    <div><h4>Categories</h4>
-      <a href="#" onclick="filterCat('Technology');return false">Technology</a>
-      <a href="#" onclick="filterCat('Business');return false">Business</a>
-      <a href="#" onclick="filterCat('Marketing');return false">Marketing</a>
-      <a href="#" onclick="filterCat('Finance');return false">Finance</a>
-      <a href="#" onclick="filterCat('SEO');return false">SEO</a></div>
-    <div><h4>BlogBridge</h4>
-      <a href="#" onclick="show('about');return false">About Us</a>
-      <a href="#" onclick="show('write');return false">Write For Us</a>
-      <a href="#" onclick="show('contact');return false">Contact</a>
-      <a href="mailto:editor.blogbridge@gmail.com">editor.blogbridge@gmail.com</a></div>
-  </div>
-  <div class="copy">© 2026 BlogBridge. All rights reserved. Sponsored content is labelled where it appears.</div>
-</div></footer>
+<footer><div class="wrap"><div class="cols">
+<div><div class="logo" style="color:#fff">Blog<span style="color:#f59e0b">Bridge</span></div>
+<p style="color:#bcd2f2;line-height:1.7">SaaS, gaming-as-a-service and the business of software — practical insights for founders, marketers and publishers.</p>
+<p style="color:#8fb0dd;font-family:Arial,sans-serif;font-size:14px">editor.blogbridge@gmail.com</p></div>
+<div><h4>Categories</h4><a href="#" onclick="filterCat('SaaS');return false">SaaS</a><a href="#" onclick="filterCat('GaaS');return false">GaaS</a><a href="#" onclick="filterCat('Technology');return false">Technology</a><a href="#" onclick="filterCat('Business');return false">Business</a></div>
+<div><h4>More</h4><a href="#" onclick="filterCat('Marketing');return false">Marketing</a><a href="#" onclick="filterCat('Finance');return false">Finance</a><a href="#" onclick="filterCat('SEO');return false">SEO</a></div>
+<div><h4>Company</h4><a href="#" onclick="show('about');return false">About</a><a href="#" onclick="show('write');return false">Write For Us</a><a href="#" onclick="show('contact');return false">Contact</a></div>
+</div><p style="color:#7d9cc9;font-family:Arial,sans-serif;font-size:13px;margin-top:36px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px">© 2026 BlogBridge. All rights reserved. Sponsored content is labelled transparently.</p></div></footer>
 
 <script>
 const COLORS={SaaS:'linear-gradient(135deg,#1450a0,#7c3aed)',GaaS:'linear-gradient(135deg,#111827,#dc2626)',Technology:'linear-gradient(135deg,#1450a0,#0ea5a4)',Business:'linear-gradient(135deg,#0b1f3a,#1450a0)',Marketing:'linear-gradient(135deg,#7c3aed,#1450a0)',Finance:'linear-gradient(135deg,#065f46,#0ea5a4)',SEO:'linear-gradient(135deg,#b45309,#f5b921)'};
@@ -345,7 +381,7 @@ const ARTICLES=[
 `Write for the reader, vary your anchors, and let relevance do the heavy lifting. That approach has survived every algorithm update so far.`]}
 ];
 const grid=document.getElementById('grid');
-function card(a,i){return `<article class="card"><div class="thumb" style="background:${COLORS[a.cat]}">${a.cat}</div>
+function card(a,i){return `<article class="card"><div class="thumb" style="background:${COLORS[a.cat]}"><img src="${CATIMG[a.cat]||'images/hero-saas.jpg'}" alt="${a.cat} article image" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>${a.cat}</span></div>
 <div class="body"><h3><a href="#" onclick="openArticle(${i});return false">${a.title}</a></h3><p>${a.ex}</p>
 <div class="meta">BlogBridge Editorial Team · ${a.date}</div>
 <a class="read" href="#" onclick="openArticle(${i});return false">Read Article →</a></div></article>`}
@@ -357,7 +393,7 @@ function filterCat(cat,btn){show('home');render(cat);
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.f===cat));}
 function openArticle(i){const a=ARTICLES[i];
  document.getElementById('articleBody').innerHTML=`<div class="kicker" style="color:var(--blue)">${a.cat}</div><h1>${a.title}</h1>
- <div class="meta" style="color:#8a99b3">BlogBridge Editorial Team · ${a.date} · ${a.mins} min read</div>`+
+ <div class="meta" style="color:#8a99b3">BlogBridge Editorial Team · ${a.date} · ${a.mins} min read</div><img src="${CATIMG[a.cat]||'images/hero-saas.jpg'}" alt="${a.title}" style="width:100%;border-radius:16px;margin:20px 0 8px;max-height:430px;object-fit:cover">`+
  a.body.map(p=>`<p>${p}</p>`).join('')+
  `<div class="share"><a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">Share on LinkedIn</a><a href="mailto:?subject=${encodeURIComponent(a.title)}&body=${encodeURIComponent(location.href)}">Share by Email</a></div>
  <h2 style="color:var(--navy)">Related Articles</h2><div class="related">${ARTICLES.map((r,j)=>[r,j]).filter(([r,j])=>j!==i&&r.cat===a.cat).concat(ARTICLES.map((r,j)=>[r,j]).filter(([r,j])=>j!==i&&r.cat!==a.cat)).slice(0,3).map(([r,j])=>card(r,j)).join('')}</div>
