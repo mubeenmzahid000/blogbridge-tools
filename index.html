@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BlogBridge — Technology, Business, Marketing & SEO Insights</title>
+<title>BlogBridge — SaaS, GaaS, Technology & Business Insights</title>
 <meta name="description" content="BlogBridge publishes practical insights on technology, business, digital marketing, finance and SEO for founders, agencies and growing brands.">
 <style>
 :root{--navy:#0b1f3a;--blue:#1450a0;--teal:#0ea5a4;--gold:#f5b921;--ink:#17233b;--mut:#5b6b84;--bg:#f4f6fa;--card:#fff;--line:#e2e8f2}
@@ -58,17 +58,83 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
 footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0}footer a:hover{color:var(--gold)}
 .copy{border-top:1px solid #24406e;margin-top:28px;padding-top:18px;font-size:12.5px}
 @media(max-width:860px){.hero,.band,.tools{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.logo{font-size:34px}.feature h1{font-size:30px}footer .cols{grid-template-columns:1fr}.band .cta{justify-self:start}}
+
+/* advanced components */
+#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;z-index:99;transition:width .15s}
+.searchbar{display:flex;gap:10px;margin:22px 0 4px}
+.searchbar input{flex:1;border-radius:999px;padding:13px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(11,31,58,.06)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{font-family:Arial,sans-serif;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:7px 15px}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stats-band{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+.stat b{display:block;font-size:32px;color:var(--navy)}.stat span{font-family:Arial,sans-serif;font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.card{transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(11,31,58,.14)}
+.faq{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:var(--card)}
+.faq button{width:100%;text-align:left;background:none;border:0;padding:17px 20px;font-size:16.5px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between}
+.faq .ans{display:none;padding:0 20px 18px;color:var(--mut);line-height:1.65}
+.faq.open .ans{display:block}
+.newsletter{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-radius:14px;padding:34px;margin:40px 0;text-align:center}
+.newsletter h2{margin:0 0 8px}.newsletter p{color:#dff3f2;margin:0 0 18px}
+.newsletter form{display:flex;gap:10px;max-width:520px;margin:0 auto}
+.newsletter input{flex:1;border:0;border-radius:8px;padding:13px 16px}
+.newsletter button{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:13px 22px;font-weight:800;font-family:Arial,sans-serif}
+#topBtn{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:19px;box-shadow:0 8px 22px rgba(11,31,58,.3);display:none;z-index:98}
+.share{display:flex;gap:9px;margin:22px 0;font-family:Arial,sans-serif}
+.share a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--blue);background:var(--card)}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+body.dark{--bg:#0a1424;--card:#12203a;--ink:#e7eef9;--mut:#9db1cf;--line:#22365a;--navy:#dbe7f7}
+body.dark header{background:#0d1a30}body.dark .logo{color:#fff}body.dark .stat b,body.dark .faq button,body.dark h2.sec{color:#fff}
+@media(max-width:860px){.stats-band{grid-template-columns:repeat(2,1fr)}.related{grid-template-columns:1fr}.newsletter form{flex-direction:column}}
+
+/* ===== advanced styling layer ===== */
+:root{--navy:#081a33;--blue:#2563eb;--teal:#06b6d4;--gold:#f59e0b;--radius:18px}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1100px 480px at 85% -80px,rgba(37,99,235,.16),transparent 60%),radial-gradient(900px 420px at -10% 240px,rgba(6,182,212,.14),transparent 55%),var(--bg)}
+h1,h2,h3,.logo{font-family:Georgia,'Times New Roman',serif}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.dark header{background:rgba(13,26,48,.86)}
+nav{position:sticky;top:76px;z-index:55;box-shadow:0 10px 30px rgba(8,26,51,.22)}
+nav button{border-radius:999px;margin:7px 2px;padding:9px 16px;transition:.2s}
+nav button:hover,nav button.on{background:linear-gradient(90deg,var(--blue),var(--teal))}
+.logo{background:linear-gradient(90deg,var(--navy),var(--blue) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{color:transparent}
+.cta{border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--teal));box-shadow:0 10px 24px rgba(37,99,235,.35);transition:.2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(37,99,235,.42)}
+.feature{border-radius:24px;background:linear-gradient(125deg,#081a33 0%,#1d4ed8 52%,#06b6d4 110%);box-shadow:0 30px 60px rgba(8,26,51,.35);position:relative;overflow:hidden}
+.feature:after{content:'';position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.5),transparent 65%)}
+.feature h1{font-size:44px;letter-spacing:-.5px}
+.card,.tool,.side .box,.page,.stat{border-radius:var(--radius);box-shadow:0 6px 22px rgba(8,26,51,.07)}
+.thumb{height:150px;position:relative;overflow:hidden}
+.thumb:after{content:'';position:absolute;inset:0;background:radial-gradient(420px 160px at 85% -30px,rgba(255,255,255,.45),transparent 60%),linear-gradient(0deg,rgba(0,0,0,.28),transparent 55%)}
+h2.sec{border-bottom:0;position:relative;padding-bottom:14px}
+h2.sec:after{content:'';position:absolute;left:0;bottom:0;width:74px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--teal))}
+.band,.newsletter{border-radius:24px;box-shadow:0 26px 54px rgba(8,26,51,.28)}
+.band{background:linear-gradient(120deg,#081a33,#1d4ed8 70%,#0891b2)}
+.chip{transition:.18s}.chip:hover{transform:translateY(-1px);border-color:var(--blue);color:var(--blue)}
+.chip.on:hover{color:#fff}
+.searchbar input:focus{outline:2px solid var(--teal);outline-offset:2px}
+.page{padding:46px}
+.page p{color:var(--ink)}
+footer{background:linear-gradient(180deg,#0b2142,#060f22)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero,.card,.stat,.band,.newsletter{animation:rise .55s ease both}
+.grid .card:nth-child(2){animation-delay:.05s}.grid .card:nth-child(3){animation-delay:.1s}
+.grid .card:nth-child(4){animation-delay:.15s}.grid .card:nth-child(5){animation-delay:.2s}.grid .card:nth-child(6){animation-delay:.25s}
+@media(max-width:860px){nav{top:64px}.feature h1{font-size:32px}.page{padding:26px}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span id="today"></span><span>Technology · Business · Marketing · Finance · SEO</span></div></div>
+<div id="progress"></div>
+<div class="topbar"><div class="wrap"><span id="today"></span><span>SaaS · GaaS · Technology · Business · Marketing · SEO</span></div></div>
 <header><div class="wrap masthead">
   <div><a class="logo" href="#" onclick="show('home');return false">Blog<span>Bridge</span></a>
-  <div class="tagline">Practical insights for founders, agencies and growing brands</div></div>
-  <button class="cta" onclick="show('write')">Publish With Us</button>
+  <div class="tagline">SaaS, gaming-as-a-service and the business of software</div></div>
+  <div style="display:flex;gap:10px;align-items:center"><button class="chip" onclick="document.body.classList.toggle('dark')">🌙 Dark</button><button class="cta" onclick="show('write')">Publish With Us</button></div>
 </div></header>
 <nav><div class="wrap" id="nav">
   <button data-f="All" class="on" onclick="filterCat('All',this)">Home</button>
+  <button data-f="SaaS" onclick="filterCat('SaaS',this)">SaaS</button>
+  <button data-f="GaaS" onclick="filterCat('GaaS',this)">GaaS</button>
   <button data-f="Technology" onclick="filterCat('Technology',this)">Technology</button>
   <button data-f="Business" onclick="filterCat('Business',this)">Business</button>
   <button data-f="Marketing" onclick="filterCat('Marketing',this)">Marketing</button>
@@ -79,6 +145,8 @@ footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0}footer
   <button onclick="show('contact')">Contact</button>
 </div></nav>
 
+<div style="background:#fff7e6;border-bottom:1px solid #f3dfae;font-family:Arial,sans-serif;font-size:13.5px;color:#7c5a03">
+<div class="wrap" style="padding:9px 18px"><b>Trending:</b> SaaS pricing models · Cloud gaming latency · Reducing churn · Live service games · Digital PR for link building</div></div>
 <main class="wrap">
 <section id="view-home">
   <div class="hero">
@@ -91,12 +159,20 @@ footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0}footer
     <aside class="side">
       <div class="box"><h3>Most Read</h3><div id="mostread"></div></div>
       <div class="box"><h3>Publish Your Article</h3>
-        <p style="color:var(--mut);line-height:1.6;margin:0 0 14px">Reach founders, marketers and agency owners. We accept original, well-researched contributions in technology, business, marketing, finance and SEO.</p>
+        <p style="color:var(--mut);line-height:1.6;margin:0 0 14px">Reach founders, marketers and agency owners. We accept original, well-researched contributions in SaaS, gaming-as-a-service, technology, business, marketing, finance and SEO.</p>
         <button class="cta" onclick="show('write')">Submission Guidelines</button>
       </div>
     </aside>
   </div>
 
+  <div class="searchbar"><input id="search" type="search" placeholder="Search articles — try SaaS, churn, cloud gaming, SEO..."></div>
+  <div class="chips" id="chips"></div>
+  <div class="stats-band">
+    <div class="stat"><b id="statArticles">12</b><span>Articles</span></div>
+    <div class="stat"><b>7</b><span>Categories</span></div>
+    <div class="stat"><b>3 / day</b><span>New Publishing</span></div>
+    <div class="stat"><b>2</b><span>Free SEO Tools</span></div>
+  </div>
   <h2 class="sec" id="latestTitle">Latest Articles</h2>
   <div class="grid" id="grid"></div>
 
@@ -106,6 +182,10 @@ footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0}footer
     <button class="cta" onclick="show('write')">Start a Submission</button>
   </div>
 
+  <div class="newsletter"><h2>Stay ahead in SaaS &amp; GaaS</h2>
+  <p>New articles on software, gaming-as-a-service, marketing and SEO — straight to your inbox.</p>
+  <form onsubmit="location.href='mailto:editor.blogbridge@gmail.com?subject=Subscribe to BlogBridge&body=Please subscribe '+encodeURIComponent(document.getElementById('nlEmail').value);return false">
+  <input id="nlEmail" type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form></div>
   <h2 class="sec">Free SEO Tools</h2>
   <div class="tools">
     <div class="tool"><h3>Word Counter</h3>
@@ -141,6 +221,11 @@ footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0}footer
   <p>Technology and SaaS, business growth, digital marketing and digital PR, finance for founders, and SEO — including link building, content strategy and search trends.</p>
   <h2>Guidelines</h2>
   <p>Articles should be original and unpublished, typically 800–1,500 words, written for practitioners rather than search engines. Support claims with examples or data, use clear subheadings, and avoid promotional language in the body. One relevant contextual link to your website is permitted; sponsored placements are labelled transparently.</p>
+  <h2>Frequently asked questions</h2>
+  <div class="faq"><button onclick="this.parentElement.classList.toggle('open')">What topics do you accept? <span>+</span></button><div class="ans">SaaS, gaming-as-a-service (GaaS), technology, business, marketing, finance and SEO. Practical, experience-led articles perform best with our readers.</div></div>
+  <div class="faq"><button onclick="this.parentElement.classList.toggle('open')">Can I include a link to my website? <span>+</span></button><div class="ans">Yes — one relevant contextual link is permitted. Sponsored placements are labelled transparently, which protects both your brand and our readers' trust.</div></div>
+  <div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How long should my article be? <span>+</span></button><div class="ans">Typically 800–1,500 words, original and unpublished, with clear subheadings and examples or data supporting your claims.</div></div>
+  <div class="faq"><button onclick="this.parentElement.classList.toggle('open')">How fast is publishing? <span>+</span></button><div class="ans">Accepted articles are reviewed editorially and scheduled into our daily publishing flow. We confirm the live URL by email once your article is published.</div></div>
   <h2>How to submit</h2>
   <p>Email your article or pitch — title, short summary and author details — to <a class="read" href="mailto:editor.blogbridge@gmail.com">editor.blogbridge@gmail.com</a>. We review every submission and reply with acceptance, edits or next steps. Accepted articles receive a permanent page on BlogBridge.</p>
 </div></section>
@@ -173,8 +258,51 @@ footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0}footer
 </div></footer>
 
 <script>
-const COLORS={Technology:'linear-gradient(135deg,#1450a0,#0ea5a4)',Business:'linear-gradient(135deg,#0b1f3a,#1450a0)',Marketing:'linear-gradient(135deg,#7c3aed,#1450a0)',Finance:'linear-gradient(135deg,#065f46,#0ea5a4)',SEO:'linear-gradient(135deg,#b45309,#f5b921)'};
+const COLORS={SaaS:'linear-gradient(135deg,#1450a0,#7c3aed)',GaaS:'linear-gradient(135deg,#111827,#dc2626)',Technology:'linear-gradient(135deg,#1450a0,#0ea5a4)',Business:'linear-gradient(135deg,#0b1f3a,#1450a0)',Marketing:'linear-gradient(135deg,#7c3aed,#1450a0)',Finance:'linear-gradient(135deg,#065f46,#0ea5a4)',SEO:'linear-gradient(135deg,#b45309,#f5b921)'};
 const ARTICLES=[
+{cat:'SaaS',title:'SaaS Pricing Models Explained: Per-Seat, Usage-Based and Hybrid',date:'December 14, 2026',mins:6,
+ ex:'Pricing is the most powerful lever in SaaS. How per-seat, usage-based and hybrid models change growth, churn and customer behaviour.',
+ body:[`Ask SaaS founders what they would change first and pricing comes up again and again. It decides who your customer is, how fast revenue grows, and whether happy users quietly become expensive ones.`,
+`Per-seat pricing is the classic model: predictable, easy to explain, and aligned with team adoption. Its weakness appears when value does not scale with headcount — a five-person team getting enormous value pays the same as one barely using the product.`,
+`Usage-based pricing flips that logic. Customers pay for what they consume — API calls, storage, transactions — which lowers the barrier to start and lets revenue grow with real value. The trade-off is unpredictability, for both sides, and the need for transparent metering customers trust.`,
+`Hybrid models try to keep both advantages: a platform fee for predictability plus usage charges for scale. Done well, they are the best of both. Done badly, they are confusing enough to slow every deal.`,
+`The right model is the one your customer can predict and your product can measure. If buyers cannot estimate their bill, they will not sign — no matter how fair the maths is.`]},
+{cat:'SaaS',title:'Reducing SaaS Churn: The Onboarding Fixes That Matter Most',date:'December 14, 2026',mins:5,
+ ex:'Most churn is decided in the first week. Activation, time-to-value and honest expectation-setting beat discounting every time.',
+ body:[`Churn looks like a renewal problem, but it is usually an onboarding problem wearing a disguise. Customers who never reach the product's core value in week one rarely recover, however good the later features are.`,
+`The metric that matters is time-to-value: how long between signup and the first moment the customer thinks, this was worth it. Every step before that moment — forms, setup, integrations, empty dashboards — is a place to lose people.`,
+`Good onboarding removes work instead of adding tours. Pre-filled templates, sample data, sensible defaults and one clear next action outperform long checklists. The goal is a first win in minutes, not a complete education.`,
+`Expectation-setting matters just as much. Sales promises that onboarding cannot keep convert directly into churn. Honest positioning attracts fewer, better-fit customers — and keeps them.`,
+`Fix activation first, measure cohort retention weekly, and churn becomes a number you manage instead of a surprise you explain.`]},
+{cat:'GaaS',title:'Gaming as a Service: How Cloud Gaming Is Changing the Industry',date:'December 14, 2026',mins:6,
+ ex:'Streaming games from the cloud removes the console from the equation. What GaaS means for players, studios and subscription economics.',
+ body:[`Gaming as a Service — GaaS — applies the subscription logic of software to games. Instead of buying a console and individual titles, players stream games from powerful servers to whatever screen they already own.`,
+`The appeal is obvious: no expensive hardware, instant access to a library, and progress that follows the player between devices. For publishers, subscriptions smooth revenue and keep players inside one ecosystem for longer.`,
+`The obstacles are equally real. Latency can ruin fast-paced games, bandwidth is uneven across regions, and licensing a catalogue that stays fresh is expensive. Cloud gaming works best where connections are strong and expectations are set honestly.`,
+`The likely future is hybrid. Downloads for flagship titles, streaming for trials, back catalogues and casual play — each model covering the other's weaknesses.`,
+`For studios, the strategic question has shifted from selling units to keeping subscribers. In GaaS, retention is the product.`]},
+{cat:'GaaS',title:'Subscription Fatigue in Gaming: How Many Services Can Players Support?',date:'December 14, 2026',mins:5,
+ ex:'Every publisher wants a monthly fee. Players have a limit — and the services that survive will be the ones that respect it.',
+ body:[`Film and music taught players to expect everything in one subscription. Gaming is teaching the opposite lesson: every major publisher now wants its own monthly fee, and the total quietly exceeds what most players will pay.`,
+`Subscription fatigue shows up as rotation. Players subscribe for a launch month, finish the headline title, and cancel. Services built on a steady flow of reasons to stay — live content, community, cloud saves, cross-device play — retain far better than those relying on a single release.`,
+`Value perception matters more than catalogue size. A smaller library of games people actually finish beats a vast one they scroll past. Discovery, not volume, is the feature players feel.`,
+`Expect consolidation and bundles. The services that survive will either be essential, be bundled with something essential, or be cheap enough not to think about.`,
+`For players, the discipline is simple: audit subscriptions quarterly, and keep only the ones earning their place every month.`]},
+{cat:'SaaS',title:'B2B SaaS Marketing: Why Content and Digital PR Outperform Ads',date:'December 14, 2026',mins:5,
+ ex:'SaaS buyers research for weeks before talking to sales. Editorial visibility shapes shortlists long before adverts get clicked.',
+ body:[`B2B software is rarely an impulse purchase. Buyers research problems, compare approaches and build a shortlist over weeks — mostly through content they find, not adverts they click.`,
+`That is why editorial presence matters so much in SaaS. Articles in publications your buyers read, expert commentary on industry problems, and genuinely useful guides all shape the shortlist before a sales conversation exists.`,
+`Advertising still has a role, particularly for capturing existing demand. But ads rent attention; content and digital PR build an asset that keeps working — rankings, backlinks and brand recognition that compound.`,
+`The strongest SaaS marketing teams treat every placement as both: a story for readers today and a signal to search engines for years.`,
+`If your buyers cannot find you during research, you are not losing deals at the demo stage. You lost them weeks earlier, silently.`]},
+{cat:'GaaS',title:'Live Service Games: The Business Model Behind Modern Blockbusters',date:'December 14, 2026',mins:6,
+ ex:'Seasons, battle passes and constant updates turned games into services. The economics — and the risks — explained.',
+ body:[`The biggest games in the world are no longer products with a launch date. They are live services: continuously updated, monetised over years, and judged by monthly active players rather than opening-weekend sales.`,
+`The model is powerful. A successful live service generates recurring revenue, funds ongoing development, and builds a community that markets the game for free. Seasons and events give players reasons to return — and to spend.`,
+`It is also unforgiving. Live services demand constant content, flawless operations and a delicate balance on monetisation. Players punish pay-to-win mechanics and reward fairness, and they leave quickly when updates slow down.`,
+`Studios entering this space should budget for the service, not just the launch. The game is the beginning of the cost, not the end of it.`,
+`Done well, live service is the most durable model gaming has found. Done badly, it is the fastest way to burn a beloved franchise.`]},
+
 {cat:'Marketing',title:'Why Digital PR Is Becoming the Backbone of Modern Link Building',date:'December 14, 2026',mins:6,
  ex:'Search engines reward brands that real publications talk about. Digital PR and editorial outreach now sit at the centre of sustainable link building.',
  body:[`For years, link building was treated as a numbers game: more links, faster, from anywhere. That approach has quietly stopped working. Search engines have become far better at recognising which mentions come from genuine editorial judgement and which were manufactured, and they reward the former.`,
@@ -229,16 +357,30 @@ function openArticle(i){const a=ARTICLES[i];
  document.getElementById('articleBody').innerHTML=`<div class="kicker" style="color:var(--blue)">${a.cat}</div><h1>${a.title}</h1>
  <div class="meta" style="color:#8a99b3">BlogBridge Editorial Team · ${a.date} · ${a.mins} min read</div>`+
  a.body.map(p=>`<p>${p}</p>`).join('')+
- `<hr style="border:0;border-top:1px solid var(--line);margin:30px 0"><p><b>Publish with BlogBridge.</b> We accept expert contributions in technology, business, marketing, finance and SEO. <a class="read" href="#" onclick="show('write');return false">See submission guidelines →</a></p>`;
+ `<div class="share"><a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">Share on LinkedIn</a><a href="mailto:?subject=${encodeURIComponent(a.title)}&body=${encodeURIComponent(location.href)}">Share by Email</a></div>
+ <h2 style="color:var(--navy)">Related Articles</h2><div class="related">${ARTICLES.map((r,j)=>[r,j]).filter(([r,j])=>j!==i&&r.cat===a.cat).concat(ARTICLES.map((r,j)=>[r,j]).filter(([r,j])=>j!==i&&r.cat!==a.cat)).slice(0,3).map(([r,j])=>card(r,j)).join('')}</div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:30px 0"><p><b>Publish with BlogBridge.</b> We accept expert contributions in SaaS, gaming-as-a-service, technology, business, marketing, finance and SEO. <a class="read" href="#" onclick="show('write');return false">See submission guidelines →</a></p>`;
  show('article');}
 document.getElementById('mostread').innerHTML=ARTICLES.slice(0,4).map((a,i)=>`<a href="#" onclick="openArticle(${i});return false">${a.title}</a>`).join('');
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 render('All');
+document.getElementById('statArticles').textContent=ARTICLES.length;
+const CATS=['All','SaaS','GaaS','Technology','Business','Marketing','Finance','SEO'];
+document.getElementById('chips').innerHTML=CATS.map(c=>`<button class="chip${c==='All'?' on':''}" onclick="filterCat('${c}')">${c}</button>`).join('');
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();
+ const list=ARTICLES.map((a,i)=>[a,i]).filter(([a])=>!q||(a.title+' '+a.cat+' '+a.ex).toLowerCase().includes(q));
+ grid.innerHTML=list.length?list.map(([a,i])=>card(a,i)).join(''):'<p style="color:var(--mut)">No articles match your search yet.</p>';
+ document.getElementById('latestTitle').textContent=q?'Search Results':'Latest Articles';});
+window.addEventListener('scroll',()=>{const h=document.documentElement;
+ const pct=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+ document.getElementById('progress').style.width=pct+'%';
+ document.getElementById('topBtn').style.display=h.scrollTop>500?'block':'none';});
 const wc=document.getElementById('wc');wc.addEventListener('input',()=>{const t=wc.value.trim();const w=t?t.split(/\s+/).length:0;
  document.getElementById('words').textContent=w;document.getElementById('chars').textContent=wc.value.length;
  document.getElementById('reading').textContent=Math.ceil(w/200)+' min';});
 document.getElementById('slugIn').addEventListener('input',e=>{document.getElementById('slugOut').textContent=
  e.target.value.toLowerCase().trim().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-');});
 </script>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 </body>
 </html>
