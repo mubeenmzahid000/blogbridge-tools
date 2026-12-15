@@ -280,7 +280,7 @@ body.dark .card,body.dark .tool,body.dark .page,body.dark .searchbar input,body.
   <div class="stats-band">
     <div class="stat"><b id="statArticles">12</b><span>Articles</span></div>
     <div class="stat"><b>7</b><span>Categories</span></div>
-    <div class="stat"><b>3 / day</b><span>New Publishing</span></div>
+    <div class="stat"><b>10 / day</b><span>New Publishing</span></div>
     <div class="stat"><b>2</b><span>Free SEO Tools</span></div>
   </div>
   <h2 class="sec" id="latestTitle">Latest Articles</h2>
@@ -360,6 +360,7 @@ body.dark .card,body.dark .tool,body.dark .page,body.dark .searchbar input,body.
 <script>
 const COLORS={SaaS:'linear-gradient(135deg,#1450a0,#7c3aed)',GaaS:'linear-gradient(135deg,#111827,#dc2626)',Technology:'linear-gradient(135deg,#1450a0,#0ea5a4)',Business:'linear-gradient(135deg,#0b1f3a,#1450a0)',Marketing:'linear-gradient(135deg,#7c3aed,#1450a0)',Finance:'linear-gradient(135deg,#065f46,#0ea5a4)',SEO:'linear-gradient(135deg,#b45309,#f5b921)'};
 const CATIMG={SaaS:'images/hero-saas.jpg',Technology:'images/hero-saas.jpg',GaaS:'images/gaas.jpg',Marketing:'images/marketing.jpg',SEO:'images/marketing.jpg',Business:'images/business.jpg',Finance:'images/business.jpg'};
+const ARTIMG=['images/art-pricing.jpg','images/art-churn.jpg','images/gaas.jpg','images/art-subscription.jpg','images/hero-saas.jpg','images/art-live-service.jpg','images/marketing.jpg','images/art-guest-post.jpg','images/art-ai-tools.jpg','images/art-founder.jpg','images/business.jpg','images/art-anchor.jpg'];
 const ARTICLES=[
 {cat:'SaaS',title:'SaaS Pricing Models Explained: Per-Seat, Usage-Based and Hybrid',date:'December 14, 2026',mins:6,
  ex:'Pricing is the most powerful lever in SaaS. How per-seat, usage-based and hybrid models change growth, churn and customer behaviour.',
@@ -444,7 +445,7 @@ const ARTICLES=[
 `Write for the reader, vary your anchors, and let relevance do the heavy lifting. That approach has survived every algorithm update so far.`]}
 ];
 const grid=document.getElementById('grid');
-function card(a,i){return `<article class="card"><div class="thumb" style="background:${COLORS[a.cat]}"><img src="${CATIMG[a.cat]||'images/hero-saas.jpg'}" alt="${a.cat} article image" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>${a.cat}</span></div>
+function card(a,i){return `<article class="card"><div class="thumb" style="background:${COLORS[a.cat]}"><img src="${ARTIMG[i]||CATIMG[a.cat]||'images/hero-saas.jpg'}" alt="${a.cat} article image" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span>${a.cat}</span></div>
 <div class="body"><h3><a href="#" onclick="openArticle(${i});return false">${a.title}</a></h3><p>${a.ex}</p>
 <div class="meta">BlogBridge Editorial Team · ${a.date}</div>
 <a class="read" href="#" onclick="openArticle(${i});return false">Read Article →</a></div></article>`}
@@ -456,7 +457,7 @@ function filterCat(cat,btn){show('home');render(cat);
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.f===cat));}
 function openArticle(i){const a=ARTICLES[i];
  document.getElementById('articleBody').innerHTML=`<div class="kicker" style="color:var(--blue)">${a.cat}</div><h1>${a.title}</h1>
- <div class="meta" style="color:#8a99b3">BlogBridge Editorial Team · ${a.date} · ${a.mins} min read</div><img src="${CATIMG[a.cat]||'images/hero-saas.jpg'}" alt="${a.title}" style="width:100%;border-radius:16px;margin:20px 0 8px;max-height:430px;object-fit:cover">`+
+ <div class="meta" style="color:#8a99b3">BlogBridge Editorial Team · ${a.date} · ${a.mins} min read</div><img src="${ARTIMG[i]||CATIMG[a.cat]||'images/hero-saas.jpg'}" alt="${a.title}" style="width:100%;border-radius:16px;margin:20px 0 8px;max-height:430px;object-fit:cover">`+
  a.body.map(p=>`<p>${p}</p>`).join('')+
  `<div class="share"><a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">Share on X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">Share on LinkedIn</a><a href="mailto:?subject=${encodeURIComponent(a.title)}&body=${encodeURIComponent(location.href)}">Share by Email</a></div>
  <h2 style="color:var(--navy)">Related Articles</h2><div class="related">${ARTICLES.map((r,j)=>[r,j]).filter(([r,j])=>j!==i&&r.cat===a.cat).concat(ARTICLES.map((r,j)=>[r,j]).filter(([r,j])=>j!==i&&r.cat!==a.cat)).slice(0,3).map(([r,j])=>card(r,j)).join('')}</div>
