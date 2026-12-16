@@ -283,7 +283,7 @@ body.dark .card,body.dark .tool,body.dark .page,body.dark .searchbar input,body.
     <div class="stat"><b id="statArticles">12</b><span>Articles</span></div>
     <div class="stat"><b>7</b><span>Categories</span></div>
     <div class="stat"><b>10 / day</b><span>New Publishing</span></div>
-    <div class="stat"><b>2</b><span>Free SEO Tools</span></div>
+    <div class="stat"><b>10</b><span>Free SEO Tools</span></div>
   </div>
   <h2 class="sec" id="latestTitle">Latest Articles</h2>
   <div class="grid" id="grid"></div>
@@ -308,6 +308,37 @@ body.dark .card,body.dark .tool,body.dark .page,body.dark .searchbar input,body.
       <input id="slugIn" type="text" placeholder="Type a title, e.g. How to Choose Guest Post Sites">
       <div class="out" id="slugOut"></div>
     </div>
+    <div class="tool"><h3>Meta Title Checker</h3>
+      <input id="mtIn" type="text" placeholder="Type your meta title...">
+      <div class="out" id="mtOut">Ideal: 50–60 characters</div></div>
+    <div class="tool"><h3>Keyword Density Checker</h3>
+      <textarea id="kdText" rows="4" placeholder="Paste your article text..."></textarea>
+      <input id="kdWord" type="text" placeholder="Keyword, e.g. SaaS pricing" style="margin-top:8px">
+      <div class="out" id="kdOut"></div></div>
+    <div class="tool"><h3>UTM Link Builder</h3>
+      <input id="utmUrl" type="text" placeholder="https://your-site.com/page">
+      <input id="utmSrc" type="text" placeholder="Source, e.g. newsletter" style="margin-top:8px">
+      <input id="utmMed" type="text" placeholder="Medium, e.g. email" style="margin-top:8px">
+      <input id="utmCamp" type="text" placeholder="Campaign, e.g. launch" style="margin-top:8px">
+      <div class="out" id="utmOut" style="word-break:break-all"></div></div>
+    <div class="tool"><h3>QR Code Generator</h3>
+      <input id="qrIn" type="text" placeholder="Paste a link or text...">
+      <div class="out" id="qrOut"></div></div>
+    <div class="tool"><h3>Password Generator</h3>
+      <button onclick="genPass()">Generate Strong Password</button>
+      <div class="out" id="passOut" style="word-break:break-all"></div></div>
+    <div class="tool"><h3>Case Converter</h3>
+      <textarea id="caseIn" rows="4" placeholder="Type or paste text..."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button onclick="convCase('upper')">UPPER</button><button onclick="convCase('lower')">lower</button>
+      <button onclick="convCase('title')">Title Case</button><button onclick="convCase('sentence')">Sentence case</button></div>
+      <div class="out" id="caseOut"></div></div>
+    <div class="tool"><h3>Robots.txt Generator</h3>
+      <input id="rbSitemap" type="text" placeholder="Sitemap URL, e.g. https://site.com/sitemap.xml">
+      <div class="out" id="rbOut" style="white-space:pre-line"></div></div>
+    <div class="tool"><h3>Headline Analyzer</h3>
+      <input id="hlIn" type="text" placeholder="Type your headline...">
+      <div class="out" id="hlOut"></div></div>
   </div>
 </section>
 
@@ -495,6 +526,38 @@ const wc=document.getElementById('wc');wc.addEventListener('input',()=>{const t=
  document.getElementById('reading').textContent=Math.ceil(w/200)+' min';});
 document.getElementById('slugIn').addEventListener('input',e=>{document.getElementById('slugOut').textContent=
  e.target.value.toLowerCase().trim().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-');});
+
+const $=id=>document.getElementById(id);
+$('mtIn').addEventListener('input',e=>{const n=e.target.value.length;
+ $('mtOut').textContent=n+' characters — '+(n<50?'a bit short, aim for 50–60':n<=60?'perfect length for Google':'too long, Google may truncate it');});
+function kd(){const t=$('kdText').value.toLowerCase(),w=$('kdWord').value.trim().toLowerCase();
+ if(!t||!w){$('kdOut').textContent='';return}
+ const total=t.split(/\s+/).filter(Boolean).length, hits=t.split(w).length-1;
+ $('kdOut').textContent=hits+' mentions in '+total+' words = '+(total?(hits/total*100).toFixed(2):0)+'% density (aim 0.5–1.5%)';}
+$('kdText').addEventListener('input',kd);$('kdWord').addEventListener('input',kd);
+function utm(){const u=$('utmUrl').value.trim();if(!u){$('utmOut').textContent='';return}
+ const q=new URLSearchParams();if($('utmSrc').value)q.set('utm_source',$('utmSrc').value.trim());
+ if($('utmMed').value)q.set('utm_medium',$('utmMed').value.trim());
+ if($('utmCamp').value)q.set('utm_campaign',$('utmCamp').value.trim());
+ $('utmOut').textContent=u+(q.toString()?(u.includes('?')?'&':'?')+q.toString():'');}
+['utmUrl','utmSrc','utmMed','utmCamp'].forEach(id=>$(id).addEventListener('input',utm));
+$('qrIn').addEventListener('input',e=>{const v=e.target.value.trim();
+ $('qrOut').innerHTML=v?'<img alt="QR code" width="160" height="160" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(v)+'">':'';});
+function genPass(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*';
+ const a=new Uint32Array(16);crypto.getRandomValues(a);
+ $('passOut').textContent=[...a].map(n=>c[n%c.length]).join('');}
+function convCase(m){let t=$('caseIn').value;
+ if(m==='upper')t=t.toUpperCase();else if(m==='lower')t=t.toLowerCase();
+ else if(m==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+ else t=t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase());
+ $('caseOut').textContent=t;}
+$('rbSitemap').addEventListener('input',e=>{const v=e.target.value.trim();
+ $('rbOut').textContent='User-agent: *\nAllow: /'+(v?'\n\nSitemap: '+v:'');});
+$('hlIn').addEventListener('input',e=>{const t=e.target.value.trim();if(!t){$('hlOut').textContent='';return}
+ const words=t.split(/\s+/).length,hasNum=/\d/.test(t);
+ const power=['best','how','why','guide','free','proven','ultimate','secret','tips','mistakes'].some(w=>t.toLowerCase().includes(w));
+ let score=40+(words>=6&&words<=12?25:10)+(hasNum?15:0)+(power?20:0);
+ $('hlOut').textContent='Score '+score+'/100 · '+words+' words'+(hasNum?' · has a number':' · add a number for clicks')+(power?' · power word included':' · try a power word (How, Best, Guide)');});
 </script>
 <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 </body>
